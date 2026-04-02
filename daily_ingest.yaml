@@ -1,0 +1,33 @@
+name: Daily MLB ingest
+
+on:
+  schedule:
+    # 11:30 UTC = 7:30 AM ET during daylight time
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ingest
+        env:
+          SUPABASE_URL: ${{ secrets.https://xnjucpicyeyxcpjfunze.supabase.co}}
+          SUPABASE_KEY: ${{ secrets.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuanVjcGljeWV5eGNwamZ1bnplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAxOTY3NzksImV4cCI6MjA4NTc3Mjc3OX0.65UCXQ-8-Pz8V5CguKqkx5z3q8W8BmBkQaHRtL_BJ_k }}
+          FAVORITE_TEAM: ${{ secrets.NEW YORK YANKEES }}
+        run: |
+          python ingest.py
